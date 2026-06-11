@@ -16,6 +16,7 @@ from .daisyworld import *
 from .stocker2003_bipolar_seesaw import *
 from .damped_spring import *
 from .pendulum import *
+from .bistable import *
 # from .niu2007_simgm import *
 
 # from .river_permafrost import *

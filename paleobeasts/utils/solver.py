@@ -262,7 +262,7 @@ def euler_method(f, t_span, y0, dt, args=()):
     return solution
 
 
-def euler_maruyama_method(f, t_span, y0, dt, noise_func=None, rng=None, args=()):
+def euler_maruyama_method(f, t_span, y0, dt, si=None, noise_func=None, rng=None, args=()):
     """
     Solves an SDE using fixed-step Euler-Maruyama integration.
 
@@ -275,7 +275,11 @@ def euler_maruyama_method(f, t_span, y0, dt, noise_func=None, rng=None, args=())
     y0 : array-like
         Initial state vector.
     dt : float
-        Fixed timestep.
+        Integration timestep.
+    si : float, optional
+        Sampling interval — output is saved every ``si`` time units.
+        Must be an integer multiple of ``dt``.  Defaults to ``dt``
+        (every step is saved).
     noise_func : callable or None
         Function returning per-state diffusion scale at (t, y) with signature
         noise_func(t, y). If None, deterministic Euler is recovered.
@@ -284,35 +288,54 @@ def euler_maruyama_method(f, t_span, y0, dt, noise_func=None, rng=None, args=())
     args : tuple
         Extra positional args passed to f.
     """
-    n_steps = int((t_span[1] - t_span[0]) / dt) + 1
-    t = np.linspace(t_span[0], t_span[1], n_steps)
-    y = np.zeros((n_steps, len(y0)))
-    y[0] = y0
+    t0, t1 = float(t_span[0]), float(t_span[1])
+    dt = float(dt)
+    si = float(si) if si is not None else dt
+
+    if si < dt:
+        dt = si
+        ns = 1
+    else:
+        ns = int(round(si / dt))
+        if abs(ns * dt - si) > 1e-10 * max(1.0, abs(si)):
+            raise ValueError("si must be an integer multiple of dt.")
+
+    nt = int(round((t1 - t0) / si))
+    if abs(nt * si - (t1 - t0)) > 1e-10 * max(1.0, abs(t1 - t0)):
+        raise ValueError("t_span length must be an integer multiple of si.")
 
     if rng is None:
         rng = np.random.default_rng()
 
     sqrt_dt = np.sqrt(dt)
+    y = np.asarray(y0, dtype=float)
+    history = np.zeros((nt + 1, y.size), dtype=float)
+    times = np.zeros(nt + 1, dtype=float)
+    history[0] = y
+    times[0] = t0
 
-    for i in range(1, n_steps):
-        t_prev = t[i - 1]
-        y_prev = y[i - 1]
-        if args is not None:
-            dy = np.asarray(f(t_prev, y_prev, *args), dtype=float)
-        else:
-            dy = np.asarray(f(t_prev, y_prev), dtype=float)
+    for step in range(nt):
+        base_t = t0 + step * si
+        for s in range(ns):
+            t_curr = base_t + s * dt
+            if args is not None:
+                dy = np.asarray(f(t_curr, y, *args), dtype=float)
+            else:
+                dy = np.asarray(f(t_curr, y), dtype=float)
 
-        if noise_func is None:
-            diffusion = np.zeros_like(y_prev, dtype=float)
-        else:
-            diffusion = np.asarray(noise_func(t_prev, y_prev), dtype=float)
-            if diffusion.shape != y_prev.shape:
-                raise ValueError(
-                    "noise_func must return diffusion vector with same shape as state."
-                )
+            if noise_func is None:
+                diffusion = np.zeros_like(y, dtype=float)
+            else:
+                diffusion = np.asarray(noise_func(t_curr, y), dtype=float)
+                if diffusion.shape != y.shape:
+                    raise ValueError(
+                        "noise_func must return diffusion vector with same shape as state."
+                    )
 
-        dW = rng.normal(0.0, 1.0, size=len(y_prev)) * sqrt_dt
-        y[i] = y_prev + dy * dt + diffusion * dW
+            dW = rng.normal(0.0, 1.0, size=y.size) * sqrt_dt
+            y = y + dy * dt + diffusion * dW
 
-    solution = Solution(t, y)
-    return solution
+        history[step + 1] = y
+        times[step + 1] = t0 + (step + 1) * si
+
+    return Solution(times, history)

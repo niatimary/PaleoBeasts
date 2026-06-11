@@ -339,12 +339,13 @@ class PBModel:
 
         elif method == 'euler_maruyama':
             seed = kwargs.pop('random_seed', None)
+            si = float(kwargs.pop('si', dt))
             self.rng = np.random.default_rng(seed) if seed is not None else np.random.default_rng()
             noise_func = getattr(self, 'sde_noise', None)
             if not callable(noise_func):
                 noise_func = lambda _t, x: np.zeros_like(np.asarray(x, dtype=float))
             solution = euler_maruyama_method(
-                self.dydt, t_span, y0_integrated, dt,
+                self.dydt, t_span, y0_integrated, dt, si=si,
                 noise_func=noise_func, rng=self.rng, args=self.params,
             )
 
