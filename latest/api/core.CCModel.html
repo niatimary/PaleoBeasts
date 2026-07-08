@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>core.ccmodel – ClimateCritters</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../api/core.CCOutput.html" rel="next">
+<link href="../api/index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bba5ebae505b5c03f3f0d8040a416a6b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../api/_styles-quartodoc.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../thumbnails/logo_beta_horiz_cropped.png" alt="ClimateCritters" class="navbar-logo light-content">
+    <img src="../thumbnails/logo_beta_horiz_cropped.png" alt="ClimateCritters" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../get-started/overview.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../get-started/installation.html"> 
+<span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../tutorials/index.html"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../api/index.html" aria-current="page"> 
+<span class="menu-text">Reference</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LinkedEarth/ClimateCritters"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Core</li><li class="breadcrumb-item"><a href="../api/core.CCModel.html">Base Classes</a></li><li class="breadcrumb-item"><a href="../api/core.CCModel.html">core.CCModel</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Function reference</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Core</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Base Classes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.CCModel.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">core.CCModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.CCOutput.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.CCOutput</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.Forcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.Forcing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Forcing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.ForcingElement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.ForcingElement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.ResolvedSegment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.ResolvedSegment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.ForcingSequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.ForcingSequence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.Hold.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.Hold</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.Ramp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.Ramp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/core.forcing.Harmonic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core.forcing.Harmonic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">EBMs</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/EBMBase.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EBMBase</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/EBM0D.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EBM0D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/EBM1DLat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EBM1DLat</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Box Models</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/BoxModelSpec.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BoxModelSpec</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/TwoBoxCarbon.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TwoBoxCarbon</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Lorenz &amp; Roessler</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Lorenz63.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lorenz63</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Lorenz96.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lorenz96</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Roessler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Roessler</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pendulums &amp; Oscillators</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/SimplePendulum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SimplePendulum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/DoublePendulum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DoublePendulum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/MultiPendulumBeta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MultiPendulumBeta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/PendulumRodBeta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PendulumRodBeta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/DampedSpring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DampedSpring</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Individual Models</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/ENSORechargeOscillator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ENSORechargeOscillator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Model3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Stocker2003BipolarSeesaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stocker2003BipolarSeesaw</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Stocker2003ExtendedSeaIceSeesaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stocker2003ExtendedSeaIceSeesaw</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Stommel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stommel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/Melcher25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Melcher25</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Utils</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Noise</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.noise.from_series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.noise.from_series</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.noise.from_param.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.noise.from_param</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Resampling</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.resample.downsample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.resample.downsample</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">Forcing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.forcing.create_periodic_forcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.forcing.create_periodic_forcing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.forcing.create_constant_forcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.forcing.create_constant_forcing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.forcing.create_sinusoid_forcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.forcing.create_sinusoid_forcing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.forcing.create_piecewise_forcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.forcing.create_piecewise_forcing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false">
+ <span class="menu-text">Solvers</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.Solution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.Solution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.rk4_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.rk4_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.euler_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.euler_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.euler_maruyama_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.euler_maruyama_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.heun_maruyama_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.heun_maruyama_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.milstein_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.milstein_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.define_t_eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.define_t_eval</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.validate_monotonic_grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.validate_monotonic_grid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.validate_layer_thicknesses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.validate_layer_thicknesses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.flux_divergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.flux_divergence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.validate_initial_state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.validate_initial_state</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.solver.build_state_from_history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.solver.build_state_from_history</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false">
+ <span class="menu-text">Functions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.func.make_derivative_func.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.func.make_derivative_func</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/utils.func.smooth_and_interpolate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.func.smooth_and_interpolate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#climatecritters.core.CCModel" id="toc-climatecritters.core.CCModel" class="nav-link active" data-scroll-target="#climatecritters.core.CCModel">core.CCModel</a>
+  <ul>
+  <li><a href="#parameter-handling" id="toc-parameter-handling" class="nav-link" data-scroll-target="#parameter-handling">Parameter handling</a></li>
+  <li><a href="#external-forcings" id="toc-external-forcings" class="nav-link" data-scroll-target="#external-forcings">External forcings</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
+  <ul>
+  <li><a href="#climatecritters.core.CCModel.clear_forcings" id="toc-climatecritters.core.CCModel.clear_forcings" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.clear_forcings">clear_forcings</a>
+  <ul class="collapse">
+  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.doc" id="toc-climatecritters.core.CCModel.doc" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.doc">doc</a>
+  <ul class="collapse">
+  <li><a href="#parameters-1" id="toc-parameters-1" class="nav-link" data-scroll-target="#parameters-1">Parameters</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.dydt" id="toc-climatecritters.core.CCModel.dydt" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.dydt">dydt</a></li>
+  <li><a href="#climatecritters.core.CCModel.get_forcings" id="toc-climatecritters.core.CCModel.get_forcings" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.get_forcings">get_forcings</a>
+  <ul class="collapse">
+  <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.get_param_value" id="toc-climatecritters.core.CCModel.get_param_value" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.get_param_value">get_param_value</a></li>
+  <li><a href="#climatecritters.core.CCModel.get_param_vector" id="toc-climatecritters.core.CCModel.get_param_vector" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.get_param_vector">get_param_vector</a></li>
+  <li><a href="#climatecritters.core.CCModel.integrate" id="toc-climatecritters.core.CCModel.integrate" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.integrate">integrate</a>
+  <ul class="collapse">
+  <li><a href="#parameters-3" id="toc-parameters-3" class="nav-link" data-scroll-target="#parameters-3">Parameters</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.list" id="toc-climatecritters.core.CCModel.list" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.list">list</a>
+  <ul class="collapse">
+  <li><a href="#parameters-4" id="toc-parameters-4" class="nav-link" data-scroll-target="#parameters-4">Parameters</a></li>
+  <li><a href="#returns" id="toc-returns" class="nav-link" data-scroll-target="#returns">Returns</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.populate_diagnostics_from_history" id="toc-climatecritters.core.CCModel.populate_diagnostics_from_history" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.populate_diagnostics_from_history">populate_diagnostics_from_history</a></li>
+  <li><a href="#climatecritters.core.CCModel.post_integrate" id="toc-climatecritters.core.CCModel.post_integrate" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.post_integrate">post_integrate</a></li>
+  <li><a href="#climatecritters.core.CCModel.register_forcing" id="toc-climatecritters.core.CCModel.register_forcing" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.register_forcing">register_forcing</a>
+  <ul class="collapse">
+  <li><a href="#parameters-5" id="toc-parameters-5" class="nav-link" data-scroll-target="#parameters-5">Parameters</a></li>
+  <li><a href="#raises" id="toc-raises" class="nav-link" data-scroll-target="#raises">Raises</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.sde_noise" id="toc-climatecritters.core.CCModel.sde_noise" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.sde_noise">sde_noise</a></li>
+  <li><a href="#climatecritters.core.CCModel.set_function" id="toc-climatecritters.core.CCModel.set_function" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.set_function">set_function</a>
+  <ul class="collapse">
+  <li><a href="#parameters-6" id="toc-parameters-6" class="nav-link" data-scroll-target="#parameters-6">Parameters</a></li>
+  </ul></li>
+  <li><a href="#climatecritters.core.CCModel.set_param_value" id="toc-climatecritters.core.CCModel.set_param_value" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.set_param_value">set_param_value</a></li>
+  <li><a href="#climatecritters.core.CCModel.validate_initial_state" id="toc-climatecritters.core.CCModel.validate_initial_state" class="nav-link" data-scroll-target="#climatecritters.core.CCModel.validate_initial_state">validate_initial_state</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Core</li><li class="breadcrumb-item"><a href="../api/core.CCModel.html">Base Classes</a></li><li class="breadcrumb-item"><a href="../api/core.CCModel.html">core.CCModel</a></li></ol></nav></header>
+
+
+
+
+<section id="climatecritters.core.CCModel" class="level1">
+<h1>core.CCModel</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>core.CCModel(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    variable_name,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    state_variables<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    non_integrated_state_vars<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    diagnostic_variables<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The overarching model structure for ClimateCritters.</p>
+<p>CCModel serves as the archetype/parent class for models within the <code>model_critters</code> directory. It is not meant to be instantiated directly.</p>
+<section id="parameter-handling" class="level2 doc-section doc-section-parameter-handling">
+<h2 class="doc-section doc-section-parameter-handling anchored" data-anchor-id="parameter-handling">Parameter handling</h2>
+<p>Models may define a <code>param_values</code> dict that maps parameter names to constants, callables, or <a href="../api/core.Forcing.html#climatecritters.core.Forcing" title="0"><code>Forcing</code></a> objects. Use <code>get_param_value(name, t, state)</code> inside <code>dydt</code> to resolve any of these uniformly.</p>
+<p>To make a parameter state- or time-dependent after construction, assign a callable via <code>set_param_value</code>::</p>
+<pre><code>model.set_param_value('rho', lambda t, state: 28.0 + 0.1 * state[0])</code></pre>
+<p>To replace a <em>computation method</em> (e.g.&nbsp;<code>calc_albedo</code>) on a single instance without subclassing, use <code>set_function</code>.</p>
+</section>
+<section id="external-forcings" class="level2 doc-section doc-section-external-forcings">
+<h2 class="doc-section doc-section-external-forcings anchored" data-anchor-id="external-forcings">External forcings</h2>
+<p>Use <code>register_forcing</code> to attach a time-varying external driver to any named parameter or state variable after construction::</p>
+<pre><code>model.register_forcing('S0', forcing_obj)                         # parameter
+model.register_forcing('x', forcing_obj, 'additive', timing='pre')  # state</code></pre>
+<p>See <code>register_forcing</code> for the full contract and default timing rules.</p>
+</section>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.clear_forcings">clear_forcings</a></td>
+<td>Remove registered forcings.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.doc">doc</a></td>
+<td>Pretty-print documentation for the requested category.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.dydt">dydt</a></td>
+<td>Define the system of differential equations.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.get_forcings">get_forcings</a></td>
+<td>Return registered forcings, optionally filtered by variable name.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.get_param_value">get_param_value</a></td>
+<td>Resolve a named parameter to its value at the current time and state.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.get_param_vector">get_param_vector</a></td>
+<td>Resolve a parameter and broadcast it to a fixed-length vector.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.integrate">integrate</a></td>
+<td>Integrate the model over a time span and return a :class:<a href="../api/core.CCOutput.html#climatecritters.core.CCOutput" title="0"><code>CCOutput</code></a>.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.list">list</a></td>
+<td>Return a list of names for the requested category.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.populate_diagnostics_from_history">populate_diagnostics_from_history</a></td>
+<td>Compute diagnostic variables from the full solved trajectory.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.post_integrate">post_integrate</a></td>
+<td>Orchestrate post-solve output construction for <code>uses_post_history</code> models.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.register_forcing">register_forcing</a></td>
+<td>Attach an external forcing to a named parameter or state variable.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.sde_noise">sde_noise</a></td>
+<td>Define the diffusion term for stochastic (SDE) integration methods.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.set_function">set_function</a></td>
+<td>Swap out a model calculation function on a single instance.</td>
+</tr>
+<tr class="even">
+<td><a href="#climatecritters.core.CCModel.set_param_value">set_param_value</a></td>
+<td>Add or update a parameter and keep the attribute and <code>param_values</code> in sync.</td>
+</tr>
+<tr class="odd">
+<td><a href="#climatecritters.core.CCModel.validate_initial_state">validate_initial_state</a></td>
+<td>Validate and normalize the initial state vector.</td>
+</tr>
+</tbody>
+</table>
+<section id="climatecritters.core.CCModel.clear_forcings" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.clear_forcings">clear_forcings</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.clear_forcings(var_name<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Remove registered forcings.</p>
+<section id="parameters" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>var_name</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>If given, clear only the forcings for that variable. If omitted, clear all forcings on the model.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.doc" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.doc">doc</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.doc(print_target)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pretty-print documentation for the requested category.</p>
+<p>Descriptions are parsed from the NumPy-style docstrings of the class and its base classes. For parameters the current value is also shown.</p>
+<section id="parameters-1" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>print_target</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">(<code>state_variables</code>, <code>parameters</code>, <code>diagnostic_variables</code>)</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">'state_variables'</span></code></dt>
+<dd>
+<p>The category to document.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.dydt" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.dydt">dydt</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.dydt(t, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Define the system of differential equations.</p>
+<p>Must be overridden by every subclass. The solver calls this at each timestep with the current time <code>t</code> and state vector <code>y</code>, and expects a list of derivatives of the same length as <code>y</code>. Use <code>get_param_value</code> inside the implementation to access parameters.</p>
+</section>
+<section id="climatecritters.core.CCModel.get_forcings" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.get_forcings">get_forcings</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.get_forcings(var_name<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return registered forcings, optionally filtered by variable name.</p>
+<section id="parameters-2" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>var_name</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>If given, return the list of <code>ForcingSpec</code> objects for that variable. If omitted, return the full <code>_forcings</code> dict.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.get_param_value" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.get_param_value">get_param_value</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.get_param_value(name, t, state)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Resolve a named parameter to its value at the current time and state.</p>
+<p>This is the standard way to access parameters inside <code>dydt</code>. It looks up the value from <code>param_values</code> by name and delegates resolution to <code>_resolve_param</code>, so callers in <code>dydt</code> don’t need to know whether a parameter is stored as a constant, a callable, or a Forcing object.</p>
+</section>
+<section id="climatecritters.core.CCModel.get_param_vector" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.get_param_vector">get_param_vector</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.get_param_vector(name, t, state, size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Resolve a parameter and broadcast it to a fixed-length vector.</p>
+<p>Spatial models often allow parameters to be either a single scalar (applied uniformly) or a full grid-length array. This method resolves the parameter via <code>get_param_value</code> and then either broadcasts a scalar or validates that an array has the expected size, eliminating that boilerplate from every <code>dydt</code> that works on a spatial grid.</p>
+</section>
+<section id="climatecritters.core.CCModel.integrate" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.integrate">integrate</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.integrate(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    t_span<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    y0<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    method<span class="op">=</span><span class="st">'RK45'</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    dt<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    output_time<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    run_name<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    kwargs<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Integrate the model over a time span and return a :class:<a href="../api/core.CCOutput.html#climatecritters.core.CCOutput" title="0"><code>CCOutput</code></a>.</p>
+<section id="parameters-3" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>t_span</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">tuple of float</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p><code>(t0, tf)</code> integration bounds for the solver.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>y0</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/array.html#module-array">array</a> - <code>like</code></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>Initial conditions. Length must match the number of integrated state variables.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>method</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">'RK45'</span></code></dt>
+<dd>
+<p>Solver to use: <code>'RK45'</code> (default), <code>'euler'</code>, <code>'euler_maruyama'</code>, <code>'heun_maruyama'</code>, <code>'milstein'</code>, <code>'rk4'</code>, or any method accepted by <code>scipy.integrate.solve_ivp</code>. SDE solver guidance: * <code>'euler_maruyama'</code> — strong order 0.5; baseline stochastic. * <code>'heun_maruyama'</code> — strong order 1.0 for additive noise (diffusion independent of state); preferred for models like Melcher et al.&nbsp;(2025). * <code>'milstein'</code> — strong order 1.0 for multiplicative noise (diffusion depends on state); uses a finite-difference approximation of <code>∂g/∂y</code>, so no analytical Jacobian is required.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>dt</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/functions.html#float">float</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>Fixed timestep for <code>euler</code>, <code>euler_maruyama</code>, <code>heun_maruyama</code>, <code>milstein</code>, and <code>rk4</code>. Required for those methods.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>output_time</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/array.html#module-array">array</a> - <code>like</code></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>If provided, the returned <a href="../api/core.CCOutput.html#climatecritters.core.CCOutput" title="0"><code>CCOutput</code></a> is immediately reframed onto this time axis (e.g.&nbsp;to exclude a spin-up period). <code>output.model_time</code> always retains the raw solver grid.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>run_name</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>Label stored on the output. Defaults to <code>'&lt;method&gt;, dt=&lt;dt&gt;'</code>.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>kwargs</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p>Additional solver options. For <code>solve_ivp</code> methods these are forwarded directly (e.g.&nbsp;<code>rtol</code>, <code>atol</code>, <code>t_eval</code>). For <code>euler_maruyama</code>, <code>heun_maruyama</code>, and <code>milstein</code>, <code>random_seed</code> is extracted here. For <code>rk4</code>, <code>euler_maruyama</code>, <code>heun_maruyama</code>, and <code>milstein</code>, <code>si</code> (sampling interval) is extracted here — integration runs at <code>dt</code> but output (and Wiener increment accumulation, for SDE methods) is saved every <code>si</code> time units with no interpolation. Passing <code>si != dt</code> requires <code>uses_post_history = True</code> on the subclass. .. deprecated:: Passing <code>dt</code> inside <code>kwargs</code> is deprecated. Use the explicit <code>dt</code> parameter instead.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.list" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.list">list</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.<span class="bu">list</span>(list_target)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return a list of names for the requested category.</p>
+<section id="parameters-4" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>list_target</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">(<code>state_variables</code>, <code>parameters</code>, <code>diagnostic_variables</code>)</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">'state_variables'</span></code></dt>
+<dd>
+<p>The category to enumerate.</p>
+</dd>
+</dl>
+</section>
+<section id="returns" class="level4 doc-section doc-section-returns">
+<h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>names</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">list of str</span></code></dt>
+<dd>
+
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.populate_diagnostics_from_history" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.populate_diagnostics_from_history">populate_diagnostics_from_history</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.populate_diagnostics_from_history(time, history)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute diagnostic variables from the full solved trajectory.</p>
+<p>Called by <code>post_integrate</code> for models where <code>uses_post_history = True</code>. The base implementation does nothing because diagnostics are model-specific; subclasses override this to derive any quantities that can only be computed once the complete trajectory is available (e.g.&nbsp;derived fields, fluxes).</p>
+</section>
+<section id="climatecritters.core.CCModel.post_integrate" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.post_integrate">post_integrate</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.post_integrate(time, history)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Orchestrate post-solve output construction for <code>uses_post_history</code> models.</p>
+<p>Some models (e.g.&nbsp;spatial PDEs) cannot accumulate state during the solve without side effects; instead they store the full trajectory and derive all outputs here. This method sequences the required steps in the correct order: build the structured state array, set the time axis, populate diagnostics, and convert diagnostic lists to arrays. It is called automatically by <code>integrate</code> when <code>uses_post_history = True</code>.</p>
+</section>
+<section id="climatecritters.core.CCModel.register_forcing" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.register_forcing">register_forcing</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.register_forcing(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    var_name,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    forcing_object,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    attachment_style<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    timing<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Attach an external forcing to a named parameter or state variable.</p>
+<section id="parameters-5" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>var_name</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span></code></dt>
+<dd>
+<p>Name of the target. Must exist in <code>param_values</code> (parameter namespace) or <code>state_variables_names</code> (state namespace). If the name appears in both, a <a href="https://docs.python.org/3/library/exceptions.html#ValueError" title="1"><code>ValueError</code></a> is raised — this is a model design issue worth resolving explicitly.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>forcing_object</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"></span></code></dt>
+<dd>
+<p>A <a href="../api/core.Forcing.html#climatecritters.core.Forcing" title="0"><code>Forcing</code></a> instance, a callable <code>f(t)</code> → scalar/array, or any object with a <code>get_forcing(t)</code> method.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>attachment_style</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">(<code>replacement</code>, <code>additive</code>)</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">"replacement"</span></code></dt>
+<dd>
+<p>How the forcing value is applied. * Parameters default to <code>"replacement"</code>. <code>"additive"</code> is also supported and adds the forcing value to the nominal parameter at each step (e.g.&nbsp;<code>k = k_0 + ε(t)</code>). * State variables have <strong>no default</strong> — <code>attachment_style</code> is required. This is intentional: injecting into a live state variable is a significant physical choice that should be explicit.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>timing</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation">(<code>pre</code>, <code>post</code>)</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">"pre"</span></code></dt>
+<dd>
+<p>When the forcing is applied relative to the integration step. Derived automatically in most cases: * parameter + any style → <code>"pre"</code> (always; no override) * state + replacement → <code>"post"</code> (always; warns if <code>"pre"</code> passed) * state + additive → <strong>required</strong>; raise if not provided</p>
+</dd>
+</dl>
+</section>
+<section id="raises" class="level4 doc-section doc-section-raises">
+<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises">Raises</h4>
+<dl>
+<dt><code><span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/exceptions.html#ValueError">ValueError</a></span></code></dt>
+<dd>
+<p>If <code>var_name</code> is not found, if <code>attachment_style</code> is missing for a state variable, if <code>timing</code> is missing for state + additive, or if a second <code>"replacement"</code> is registered on the same variable.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.sde_noise" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.sde_noise">sde_noise</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.sde_noise(t, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Define the diffusion term for stochastic (SDE) integration methods.</p>
+<p>Override in subclasses that use <code>method='euler_maruyama'</code>, <code>'heun_maruyama'</code>, or <code>'milstein'</code>. Called at each timestep with the current time <code>t</code> and state vector <code>y</code>; must return a vector of per-state diffusion scales the same shape as <code>y</code>. The base implementation returns zeros, recovering deterministic integration for models that don’t define stochastic dynamics.</p>
+</section>
+<section id="climatecritters.core.CCModel.set_function" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.set_function">set_function</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.set_function(name, function, bind<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Swap out a model calculation function on a single instance.</p>
+<p>Subclassing is the right approach when a different formulation should apply everywhere, but for one-off experiments (e.g.&nbsp;testing an alternative albedo scheme without writing a new class) it is useful to replace a single method on one instance. The <code>bind</code> parameter handles whether the replacement expects <code>self</code> as its first argument.</p>
+<section id="parameters-6" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h4>
+<dl>
+<dt><code><span class="parameter-name"><strong>name</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span></code></dt>
+<dd>
+<p>Name of an existing callable attribute (e.g., <code>calc_k</code>).</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>function</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/functions.html#callable">callable</a></span></code></dt>
+<dd>
+<p>Replacement callable.</p>
+</dd>
+<dt><code><span class="parameter-name"><strong>bind</strong></span> <span class="parameter-annotation-sep">:</span> <span class="parameter-annotation"><a href="https://docs.python.org/3/library/functions.html#bool">bool</a> or None</span> <span class="parameter-default-sep">=</span> <span class="parameter-default">None</span></code></dt>
+<dd>
+<p><a href="https://docs.python.org/3/library/constants.html#True" title="1"><code>True</code></a>: bind as instance method (expects <code>self</code> as first arg). <a href="https://docs.python.org/3/library/constants.html#False" title="1"><code>False</code></a>: assign as a plain callable. <a href="https://docs.python.org/3/library/constants.html#None" title="1"><code>None</code></a>: infer from whether the first argument is named <code>self</code> or <code>model</code>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="climatecritters.core.CCModel.set_param_value" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.set_param_value">set_param_value</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.set_param_value(name, value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add or update a parameter and keep the attribute and <code>param_values</code> in sync.</p>
+<p><code>__setattr__</code> syncs the direction <code>model.alpha = v → param_values</code>, but only for names already in <code>param_values</code>. This method handles the reverse and covers inserting new parameters that weren’t declared at initialization.</p>
+</section>
+<section id="climatecritters.core.CCModel.validate_initial_state" class="level3">
+<h3 class="anchored" data-anchor-id="climatecritters.core.CCModel.validate_initial_state">validate_initial_state</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>core.CCModel.validate_initial_state(y0)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Validate and normalize the initial state vector.</p>
+<p>Exists as a method so that subclasses with non-standard initial state requirements (e.g.&nbsp;a spatially discretised model that accepts a scalar and broadcasts it to the grid) can override it. The base implementation delegates to the utility in <code>utils/solver</code>.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<style>
+  #version-picker-menu { min-width: 0; width: auto; }
+  #version-picker-menu .dropdown-item { padding: 0.25rem 0.75rem; }
+</style>
+<script src="https://linked.earth/ClimateCritters/version-picker.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../api/index.html" class="pagination-link" aria-label="Function reference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Function reference</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../api/core.CCOutput.html" class="pagination-link" aria-label="core.CCOutput">
+        <span class="nav-page-text">core.CCOutput</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
